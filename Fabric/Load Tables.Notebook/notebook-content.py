@@ -54,6 +54,7 @@ for item in files:
     )
     
     print(f"Table '{item['table']}' loaded into Tables/dbo ({df.count()} rows).")
+    print(f"Columns: {', '.join(df.columns)}")
 
 # METADATA ********************
 
