@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/188b450b-7545-493f-9096-854ed4977730/SalesTest;initial catalog=\"Sales DS\";access mode=readonly;integrated security=ClaimsToken;semanticmodelid=df43d020-9532-4b13-a39a-ff744605e18c"
+    }
+  }
+}
