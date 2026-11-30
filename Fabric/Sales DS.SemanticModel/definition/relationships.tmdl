@@ -1,0 +1,25 @@
+relationship dec8b11f-dc01-4b97-50af-d4fdf8997580
+	fromColumn: fact_orders.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship b02d0642-bd99-4a19-8b7d-f4a3628a9b2a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_calendar.Date
+	toColumn: LocalDateTable_cf64e2b9-f90b-4654-b730-1076338bf52b.Date
+
+relationship 8534a2ff-0596-1e74-333d-c3e0e259ab4a
+	fromColumn: fact_orders.date_date
+	toColumn: dim_calendar.Date
+
+relationship d5e17395-80d3-fc5a-1b98-6c3ddb6ebefe
+	fromColumn: fact_sales.products_id
+	toColumn: dim_products.products_id
+
+relationship c29ba41f-ccc3-33dc-e473-4adfe501bf4b
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship ae3a017c-2483-b3af-276f-93e12cb6f912
+	fromColumn: fact_sales.date_date
+	toColumn: dim_calendar.Date
+

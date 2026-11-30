@@ -1,0 +1,20 @@
+table dim_customers
+	lineageTag: 8aff8125-c300-4cf4-a721-2dcb62aa5931
+	sourceLineageTag: [dbo].[dim_customers]
+
+	column customer_id
+		dataType: string
+		lineageTag: defcb1d1-8d60-4f44-bd72-e26734d0ee72
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers = entity
+		mode: directLake
+		source
+			entityName: dim_customers
+			schemaName: dbo
+			expressionSource: 'DirectLake - DWH'
+

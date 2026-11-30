@@ -1,0 +1,58 @@
+table mart_2026_metrics
+	lineageTag: 22b91416-d020-48ff-b2b5-3b359a747e9f
+	sourceLineageTag: [dbo].[mart_2026_metrics]
+
+	column order_year
+		dataType: string
+		lineageTag: a714815b-04f7-4329-9700-bee41720ed8c
+		sourceLineageTag: order_year
+		summarizeBy: none
+		sourceColumn: order_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c62444a-8e5c-475e-99f9-904a347956e3
+		sourceLineageTag: order_month
+		summarizeBy: sum
+		sourceColumn: order_month
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0259a5ff-8ca9-48c6-817c-cc7a3fee6d9b
+		sourceLineageTag: total_orders
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_qty_per_order
+		dataType: double
+		formatString: Standard
+		lineageTag: 8036c407-55a9-47d4-97eb-3c8e461b1ce9
+		sourceLineageTag: avg_qty_per_order
+		summarizeBy: sum
+		sourceColumn: avg_qty_per_order
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition mart_2026_metrics = entity
+		mode: directLake
+		source
+			entityName: mart_2026_metrics
+			schemaName: dbo
+			expressionSource: 'DirectLake - DWH'
+

@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - DWH","Metrics"]
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit"]
+
+ref table fact_orders
+ref table mart_2026_metrics
+ref table Metrics
+ref table dim_customers
+ref table dim_calendar
+ref table DateTableTemplate_a5546267-a5a0-465a-903d-fa6b2247fd24
+ref table LocalDateTable_cf64e2b9-f90b-4654-b730-1076338bf52b
+ref table dim_products
+ref table fact_sales
+
