@@ -201,8 +201,7 @@
         {
           "name": "Customer ID",
           "dataType": "Double",
-          "expression": "\"Customer ID: \" & SELECTEDVALUE(fact_orders[customer_id])",
-          "formatString": "General Number"
+          "expression": "\"Customer ID: \" & SELECTEDVALUE(fact_orders[customer_id])"
         },
         {
           "name": "Product Units Sold",
@@ -252,7 +251,6 @@
           "name": "% Product Revenue Share",
           "dataType": "Double",
           "expression": "\nDIVIDE(\n    [Product Net Sales],\n    CALCULATE([Product Net Sales], ALL(dim_products)\n))",
-          "formatString": "General Number",
           "references": {
             "measures": [
               {
