@@ -1,0 +1,69 @@
+table fact_sales
+	lineageTag: 5dbacf64-2658-4a1d-9aed-f336dbbb2138
+	sourceLineageTag: [dbo].[fact_sales]
+
+	column date_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 121968f9-f670-4802-a5db-cf224a144314
+		sourceLineageTag: date_date
+		summarizeBy: none
+		sourceColumn: date_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 3bd4fe0e-fbda-4de8-af8e-f310b3c3aaba
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 5d779074-f50c-4839-a90a-eca71b972a50
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column products_id
+		dataType: string
+		lineageTag: 52956b9a-b2f7-4aad-8e84-7e63525d93c6
+		sourceLineageTag: products_id
+		summarizeBy: none
+		sourceColumn: products_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_sales
+		dataType: double
+		lineageTag: 342bb5e9-3f48-4599-9279-b4020dedd17b
+		sourceLineageTag: net_sales
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qty
+		dataType: int64
+		formatString: 0
+		lineageTag: b05995c2-89a9-499d-966e-7f38334a864a
+		sourceLineageTag: qty
+		summarizeBy: sum
+		sourceColumn: qty
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: 'DirectLake - DWH'
+

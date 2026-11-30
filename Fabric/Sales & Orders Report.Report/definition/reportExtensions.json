@@ -1,0 +1,275 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+  "name": "extension",
+  "entities": [
+    {
+      "name": "Metrics",
+      "measures": [
+        {
+          "name": "Total Orders",
+          "dataType": "Double",
+          "expression": "DISTINCTCOUNT(fact_orders[order_id])",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Total Units Sold",
+          "dataType": "Double",
+          "expression": "SUM(fact_orders[qty_product])",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Active Customers",
+          "dataType": "Double",
+          "expression": "DISTINCTCOUNT(fact_orders[customer_id])",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Avg Order Value",
+          "dataType": "Double",
+          "expression": "DIVIDE([Total Net Sales], [Total Orders], 0)",
+          "formatString": "#,0.00\\ \"€\";-#,0.00\\ \"€\";#,0.00\\ \"€\"",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Net Sales"
+              },
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Orders"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Units per Order (UPT)",
+          "dataType": "Double",
+          "expression": "DIVIDE([Total Units Sold], [Total Orders], 0)",
+          "formatString": "0.00",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Units Sold"
+              },
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Orders"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Orders New Customers",
+          "dataType": "Double",
+          "expression": "CALCULATE([Total Orders], fact_orders[order_segmentation] = \"New\")",
+          "formatString": "#,0.00",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Orders"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Orders Returning Customers",
+          "dataType": "Double",
+          "expression": "CALCULATE([Total Orders], fact_orders[order_segmentation] = \"Returning\")",
+          "formatString": "#,0.00",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Orders"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Orders VIP Customers",
+          "dataType": "Double",
+          "expression": "CALCULATE([Total Orders], fact_orders[order_segmentation] = \"VIP\")",
+          "formatString": "#,0.00",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Orders"
+              }
+            ]
+          }
+        },
+        {
+          "name": "% VIP Revenue Share",
+          "dataType": "Double",
+          "expression": "\nDIVIDE(\n    CALCULATE([Total Net Sales], fact_orders[order_segmentation] = \"VIP\"),\n    [Total Net Sales],\n    0\n)",
+          "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+          "references": {
+            "measures": [
+              {
+                "entity": "Metrics",
+                "name": "Total Net Sales"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Net Sales MoM %",
+          "dataType": "Double",
+          "expression": "\nVAR CurrentSales = [Total Net Sales]\nVAR PrevMonthSales = CALCULATE([Total Net Sales], DATEADD (dim_calendar[Date], -1, MONTH))\nRETURN\nDIVIDE (CurrentSales - PrevMonthSales, PrevMonthSales)",
+          "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
+          "references": {
+            "measures": [
+              {
+                "entity": "Metrics",
+                "name": "Total Net Sales"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Total Net Sales",
+          "dataType": "Double",
+          "expression": "SUM(fact_orders[net_sales])",
+          "formatString": "#,0\\ \"€\";-#,0\\ \"€\";#,0\\ \"€\""
+        },
+        {
+          "name": "Net Sales LY",
+          "dataType": "Double",
+          "expression": "\nCALCULATE(\n    [Total Net Sales],\n    DATEADD(dim_calendar[Date], -1, YEAR)\n)",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Total Net Sales"
+              }
+            ]
+          }
+        },
+        {
+          "name": "First Order Date",
+          "dataType": "Date",
+          "expression": "MIN(fact_orders[date_date])",
+          "formatString": "Short Date"
+        },
+        {
+          "name": "Last Order Date",
+          "dataType": "Date",
+          "expression": "MAX(fact_orders[date_date])",
+          "formatString": "Short Date"
+        },
+        {
+          "name": "Global Avg Order Value",
+          "dataType": "Double",
+          "expression": "\nCALCULATE(\n    [Avg Order Value], \n    ALL(fact_orders[customer_id])\n)",
+          "formatString": "#,0.00\\ \"€\";-#,0.00\\ \"€\";#,0.00\\ \"€\"",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Avg Order Value"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Global UPT",
+          "dataType": "Double",
+          "expression": "\nCALCULATE(\n    [Units per Order (UPT)], \n    ALL(fact_orders[customer_id])\n)",
+          "formatString": "0.00",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Units per Order (UPT)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Customer ID",
+          "dataType": "Double",
+          "expression": "\"Customer ID: \" & SELECTEDVALUE(fact_orders[customer_id])",
+          "formatString": "General Number"
+        },
+        {
+          "name": "Product Units Sold",
+          "dataType": "Double",
+          "expression": "SUM(fact_sales[qty])",
+          "formatString": "#,0"
+        },
+        {
+          "name": "Avg Unit Price",
+          "dataType": "Double",
+          "expression": "DIVIDE([Product Net Sales], [Product Units Sold])",
+          "formatString": "#,0.00\\ \"€\";-#,0.00\\ \"€\";#,0.00\\ \"€\"",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Product Net Sales"
+              },
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Product Units Sold"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Avg Distinct Products per Order",
+          "dataType": "Double",
+          "expression": "\nDIVIDE(\n    COUNTROWS(fact_sales),\n    DISTINCTCOUNT(fact_sales[order_id])\n)",
+          "formatString": "#,0.00"
+        },
+        {
+          "name": "Product Net Sales",
+          "dataType": "Double",
+          "expression": "SUM(fact_sales[net_sales])",
+          "formatString": "#,0\\ \"€\";-#,0\\ \"€\";#,0\\ \"€\""
+        },
+        {
+          "name": "Active Products",
+          "dataType": "Double",
+          "expression": "DISTINCTCOUNT(fact_sales[products_id])",
+          "formatString": "#,0"
+        },
+        {
+          "name": "% Product Revenue Share",
+          "dataType": "Double",
+          "expression": "\nDIVIDE(\n    [Product Net Sales],\n    CALCULATE([Product Net Sales], ALL(dim_products)\n))",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "Metrics",
+                "name": "Product Net Sales"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Total Orders per Product",
+          "dataType": "Double",
+          "expression": "DISTINCTCOUNT(fact_sales[order_id])",
+          "formatString": "#,0"
+        }
+      ]
+    }
+  ]
+}

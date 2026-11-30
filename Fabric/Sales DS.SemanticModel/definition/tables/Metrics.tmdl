@@ -1,0 +1,24 @@
+table Metrics
+	lineageTag: 5740f7db-a09d-4098-88f4-099dbe74e842
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 53b56bdb-d874-4148-ad72-1bd662da8935
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

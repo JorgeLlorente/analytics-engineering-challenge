@@ -1,0 +1,35 @@
+{
+  "project": {
+    "projectType": "GitHub",
+    "branch": "sbx",
+    "folderPath": "",
+    "externalReferences": {
+      "connection": "c9097407-9098-4f36-9556-6226e75038d9"
+    }
+  },
+  "profile": {
+    "profileType": "DataWarehouse",
+    "schema": "dbo",
+    "externalReferences": {},
+    "connectionSettings": {
+      "name": "DWH",
+      "properties": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "b5c6bd3f-4df4-4ad0-8c03-fc406733b51a",
+          "artifactId": "87881a6b-c9cb-4ae6-a448-2cacb17a8475",
+          "endPoint": "bncywgcfou7uteewqvhnjf3xga-h664nnpujxievdad7ragom5vdi.datawarehouse.fabric.microsoft.com"
+        }
+      }
+    }
+  },
+  "command": {
+    "operation": "build",
+    "arguments": {
+      "select": "",
+      "exclude": "",
+      "threads": 4,
+      "selectorName": ""
+    }
+  }
+}
